@@ -118,6 +118,14 @@ adb install -r ascii-oboi.apk
 - паритет Java-порта с веб-версией: посимвольное совпадение кадров 40/40 прогонов (5 сцен × 8 состояний/разрешений).
 - проверка на эмуляторе Android 14: установка, выбор живых обоев, работа на домашнем экране, смена сцен на лету, устойчивость к перезапуску лаунчера и выключению экрана.
 
+## Промо-ролик
+
+Для соцсетей есть вертикальный рекламный ролик **1080×1920, 30 fps, 33 с**: [`promo/ascii-oboi-promo.mp4`](promo/ascii-oboi-promo.mp4) ([скачать из релиза](https://github.com/voshehz/ascii-oboi/releases/latest/download/ascii-oboi-promo.mp4)), обложка — [`promo/cover.jpg`](promo/cover.jpg).
+
+[![Обложка промо-ролика](promo/cover.jpg)](promo/ascii-oboi-promo.mp4)
+
+Вся графика в ролике отрисована настоящим движком приложения (`js/grid.js` + `js/scenes.js`), музыка синтезирована кодом (108 BPM, синтвейв). Исходники композиции и готовые тексты для публикации — в [`promo/README.md`](promo/README.md).
+
 ## Changelog и релизы
 
 История изменений — в [`CHANGELOG.md`](CHANGELOG.md). Каждая новая версия публикуется в [Releases](https://github.com/voshehz/ascii-oboi/releases) с приложенным APK; веб-версия обновляется из ветки `main` через GitHub Pages.

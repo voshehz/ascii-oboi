@@ -4,6 +4,10 @@ android/dist/
 android/keystore/
 *.idsig
 
+# Промо-ролик: промежуточные кадры и сгенерированная музыка
+promo/frames/
+promo/music.wav
+
 # ОС и редакторы
 .DS_Store
 Thumbs.db

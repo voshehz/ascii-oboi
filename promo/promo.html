@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ASCII-обои — промо</title>
+<link rel="stylesheet" href="promo.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ================= 1. TITLE ================= -->
+  <section class="shot" id="s1">
+    <canvas id="c1bg"></canvas>
+    <div class="s1-dim"></div>
+    <div class="s1-content">
+      <div class="eyebrow" id="s1eyebrow"><span class="blip"></span>ASCII // LIVE WALLPAPER</div>
+      <h1 class="s1-title" id="s1title">ASCII-ОБОИ</h1>
+      <p class="s1-tag" id="s1tag">Пять живых 3D-сцен из символов<span class="cursor" id="s1cursor">_</span></p>
+      <div class="pills" id="s1pills">
+        <span class="pill">Android 8+</span><span class="pill">Web / PWA</span><span class="pill">MIT</span>
+      </div>
+    </div>
+    <div class="s1-foot" id="s1foot">ноль картинок · только символы</div>
+  </section>
+
+  <!-- ================= 2. SCENES ================= -->
+  <section class="shot" id="s2">
+    <canvas id="c2scene"></canvas>
+    <div class="s2-shade top"></div>
+    <div class="s2-shade bottom"></div>
+    <div class="s2-top">
+      <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+      <span class="s2-meta">84 COLS · 60 FPS</span>
+    </div>
+    <div class="s2-bottom">
+      <div class="s2-text" id="s2text">
+        <div class="s2-title" id="s2title">ДНК</div>
+        <div class="s2-sub" id="s2sub">DNA HELIX</div>
+      </div>
+      <div class="s2-count" id="s2count">01<span>/05</span></div>
+    </div>
+    <div class="s2-progress"><i id="s2bar"></i></div>
+  </section>
+
+  <!-- ================= 3. SETTINGS ================= -->
+  <section class="shot" id="s3">
+    <div class="glow g3"></div>
+    <div class="s3-head">
+      <div class="eyebrow"><span class="blip"></span>НАСТРОЙКИ</div>
+      <h2>Под себя — до последнего символа</h2>
+    </div>
+    <div class="card s3-preview">
+      <canvas id="c3prev"></canvas>
+      <div class="pv-top"><span class="live-badge small"><span class="live-dot"></span>LIVE</span><span class="pv-meta" id="s3pvmeta">96 COLS</span></div>
+      <div class="pv-code">EVENT HORIZON</div>
+    </div>
+    <div class="s3-grid">
+      <div class="card mini s3-card" id="s3c1">
+        <div class="mini-label">02 / РАЗРЕШЕНИЕ</div>
+        <div class="mini-row"><b>Плотность</b><span class="val" id="s3denVal">96</span></div>
+        <div class="track"><i id="s3denFill"></i><b id="s3denKnob"></b></div>
+        <div class="mini-hint">40 — 200 символов по ширине</div>
+      </div>
+      <div class="card mini s3-card" id="s3c2">
+        <div class="mini-label">03 / ДВИЖЕНИЕ</div>
+        <div class="mini-row"><b>Скорость</b><span class="val" id="s3speedVal">9°/с</span></div>
+        <div class="track"><i id="s3speedFill"></i><b id="s3speedKnob"></b></div>
+        <div class="mini-hint">от медленно до «быстрее»</div>
+      </div>
+      <div class="card mini s3-card" id="s3c3">
+        <div class="mini-label">03 / ПЛАВНОСТЬ</div>
+        <div class="mini-row"><b>Частота кадров</b><span class="val" id="s3fpsVal">120 FPS</span></div>
+        <div class="pills-fps" id="s3fps">
+          <span>30</span><span>45</span><span>60</span><span>90</span><span>120</span>
+        </div>
+        <div class="mini-hint">30 — 120 FPS</div>
+      </div>
+      <div class="card mini s3-card" id="s3c4">
+        <div class="mini-label">04 / ЛИНИИ</div>
+        <div class="mini-row"><b>Толщина линий</b><span class="val" id="s3thVal">1.0x</span></div>
+        <div class="track"><i id="s3thFill"></i><b id="s3thKnob"></b></div>
+        <div class="mini-hint">0.5x — 2.0x</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. COLORS ================= -->
+  <section class="shot" id="s4">
+    <div class="glow g4"></div>
+    <div class="s3-head">
+      <div class="eyebrow"><span class="blip"></span>05 / ЦВЕТА</div>
+      <h2>Цвета и градиенты</h2>
+    </div>
+    <div class="card s4-preview">
+      <canvas id="c4prev"></canvas>
+      <div class="pv-top"><span class="live-badge small"><span class="live-dot"></span>LIVE</span><span class="pv-meta">DNA HELIX</span></div>
+    </div>
+    <div class="card s4-ui" id="s4ui">
+      <div class="cu-row">
+        <div class="cu-head"><span>Цвет символов</span><span class="toggle"><i></i></span></div>
+        <div class="cu-swatches">
+          <span class="sw"><i id="s4fgSw1"></i><em id="s4fgHex1">#F3F8EF</em></span>
+          <span class="arrow">→</span>
+          <span class="sw"><i id="s4fgSw2"></i><em id="s4fgHex2">#BDF29B</em></span>
+        </div>
+      </div>
+      <div class="cu-row">
+        <div class="cu-head"><span>Цвет фона</span><span class="toggle"><i></i></span></div>
+        <div class="cu-swatches">
+          <span class="sw"><i id="s4bgSw1"></i><em id="s4bgHex1">#020403</em></span>
+          <span class="arrow">→</span>
+          <span class="sw"><i id="s4bgSw2"></i><em id="s4bgHex2">#0B2419</em></span>
+        </div>
+      </div>
+      <div class="cu-dir">
+        <span class="dir on">↓ верт.</span><span class="dir">→ гориз.</span><span class="dir">↘ диагональ</span>
+      </div>
+    </div>
+    <div class="s4-note" id="s4note">символы и фон — отдельно · градиент у каждого</div>
+  </section>
+
+  <!-- ================= 5. ANDROID ================= -->
+  <section class="shot" id="s5">
+    <div class="glow g5"></div>
+    <div class="s5-head" id="s5head">
+      <div class="eyebrow"><span class="blip"></span>ANDROID 8.0+</div>
+      <h2>Живые обои</h2>
+      <p>Сцена, цвета и скорость меняются на лету</p>
+    </div>
+    <div class="phone" id="phone">
+      <div class="phone-screen">
+        <canvas id="c5home"></canvas>
+        <div class="phone-dim" id="phoneDim"></div>
+        <div class="home-ui">
+          <div class="statusbar"><span>16:29</span><span class="sb-icons">▂▄▆ ⌁ ▮</span></div>
+          <div class="clock">16:29</div>
+          <div class="date">ПОНЕДЕЛЬНИК, 31 ДЕКАБРЯ</div>
+          <div class="apps">
+            <div class="app"><img src="../icon-192.png" alt=""><span>ASCII-обои</span></div>
+            <div class="app"><i class="ic ic-teal">◎</i><span>Поиск</span></div>
+            <div class="app"><i class="ic ic-blue">✉</i><span>Почта</span></div>
+            <div class="app"><i class="ic ic-amber">☀</i><span>Погода</span></div>
+            <div class="app"><i class="ic ic-pink">♪</i><span>Музыка</span></div>
+            <div class="app"><i class="ic ic-violet">✦</i><span>Фото</span></div>
+            <div class="app"><i class="ic ic-green">✓</i><span>Заметки</span></div>
+            <div class="app"><i class="ic ic-red">◉</i><span>Карты</span></div>
+          </div>
+          <div class="dock">
+            <i class="ic ic-blue">✆</i><i class="ic ic-green">✉</i><i class="ic ic-red">◉</i><i class="ic ic-teal">◎</i>
+          </div>
+          <div class="gesture"></div>
+        </div>
+      </div>
+    </div>
+    <div class="s5-foot" id="s5foot">
+      <span class="pill">APK ≈ 260 КБ</span><span class="pill">настройки на лету</span><span class="pill">бесплатно</span>
+    </div>
+  </section>
+
+  <!-- ================= 6. CTA ================= -->
+  <section class="shot" id="s6">
+    <canvas id="c6bg"></canvas>
+    <div class="s6-dim"></div>
+    <div class="s6-content">
+      <img class="s6-icon" id="s6icon" src="../icon-512.png" alt="">
+      <div class="s6-title" id="s6title">ASCII-ОБОИ</div>
+      <div class="s6-sub" id="s6sub">Живые 3D-обои из символов</div>
+      <div class="s6-link" id="s6link">github.com/voshehz/ascii-oboi</div>
+      <div class="pills s6-pills" id="s6pills">
+        <span class="pill">Android 8+</span><span class="pill">Web / PWA</span><span class="pill">MIT</span><span class="pill">бесплатно</span>
+      </div>
+      <div class="s6-vibe" id="s6vibe"><span class="blip"></span>100% вайбкод · сделано ИИ</div>
+      <div class="s6-star" id="s6star">★ поставь звезду на GitHub</div>
+    </div>
+  </section>
+
+  <div id="fade"></div>
+  <div class="scanlines"></div>
+</div>
+
+<script src="../js/grid.js"></script>
+<script src="../js/scenes.js"></script>
+<script src="promo.js"></script>
+</body>
+</html>
