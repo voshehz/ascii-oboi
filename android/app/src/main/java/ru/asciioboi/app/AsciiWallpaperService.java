@@ -59,16 +59,32 @@ public class AsciiWallpaperService extends WallpaperService {
             applyConfig();
         }
 
+        private void applyGridStyle(AsciiGrid g) {
+            g.setStyle(config.fgColor, config.fgColor2, config.fgGradient,
+                    config.bgColor, config.bgColor2, config.bgGradient, config.gradDir);
+        }
+
+        private AsciiGrid createGrid(int w, int h) {
+            AsciiGrid g = new AsciiGrid();
+            applyGridStyle(g);
+            g.resize(w, h, config.density);
+            return g;
+        }
+
         private void applyConfig() {
             if (scene == null || !config.scene.equals(sceneId)) {
                 sceneId = config.scene;
                 scene = AsciiScenes.create(sceneId);
                 state.angle = 0f;
             }
-            if (surfaceW > 0 && surfaceH > 0 && (grid == null || builtDensity != config.density)) {
-                grid = new AsciiGrid();
-                grid.resize(surfaceW, surfaceH, config.density);
-                builtDensity = config.density;
+            if (surfaceW > 0 && surfaceH > 0) {
+                if (grid == null || builtDensity != config.density) {
+                    grid = createGrid(surfaceW, surfaceH);
+                    builtDensity = config.density;
+                } else {
+                    // цвета/градиенты применяются на лету, без пересоздания сетки
+                    applyGridStyle(grid);
+                }
             }
         }
 
@@ -84,8 +100,7 @@ public class AsciiWallpaperService extends WallpaperService {
             super.onSurfaceChanged(holder, format, width, height);
             surfaceW = width;
             surfaceH = height;
-            grid = new AsciiGrid();
-            grid.resize(width, height, config.density);
+            grid = createGrid(width, height);
             builtDensity = config.density;
             // поверхность могли пересоздать, пока обои остаются видимыми, —
             // перезапускаем цикл, чтобы анимация не замирала

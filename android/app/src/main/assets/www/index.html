@@ -90,6 +90,68 @@
       <p class="hint">Масштаб штрихов кубов, ДНК и чёрной дыры. Спиральные макароны не меняются.</p>
     </section>
 
+    <section class="card" id="colorsCard">
+      <div class="sec-label">05 / ЦВЕТА</div>
+
+      <div class="color-block">
+        <div class="field-head">
+          <h2>Цвет символов</h2>
+          <label class="toggle">
+            <input type="checkbox" id="fgGradient">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text">градиент</span>
+          </label>
+        </div>
+        <div class="swatches">
+          <label class="swatch">
+            <input type="color" id="fg1" value="#f3f8ef" aria-label="Основной цвет символов">
+            <span class="swatch-hex" id="fg1Hex">#F3F8EF</span>
+          </label>
+          <span class="swatch-arrow" aria-hidden="true">→</span>
+          <label class="swatch swatch-second" id="fg2Wrap">
+            <input type="color" id="fg2" value="#bdf29b" aria-label="Второй цвет символов" disabled>
+            <span class="swatch-hex" id="fg2Hex">#BDF29B</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="color-block">
+        <div class="field-head">
+          <h2>Цвет фона</h2>
+          <label class="toggle">
+            <input type="checkbox" id="bgGradient">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text">градиент</span>
+          </label>
+        </div>
+        <div class="swatches">
+          <label class="swatch">
+            <input type="color" id="bg1" value="#020403" aria-label="Основной цвет фона">
+            <span class="swatch-hex" id="bg1Hex">#020403</span>
+          </label>
+          <span class="swatch-arrow" aria-hidden="true">→</span>
+          <label class="swatch swatch-second" id="bg2Wrap">
+            <input type="color" id="bg2" value="#0b2419" aria-label="Второй цвет фона" disabled>
+            <span class="swatch-hex" id="bg2Hex">#0B2419</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-head spaced">
+        <h2>Направление градиента</h2>
+      </div>
+      <div class="seg-row" id="gradDir" role="radiogroup" aria-label="Направление градиента">
+        <button class="seg-btn" type="button" role="radio" data-dir="v" aria-checked="false">↓ верт.</button>
+        <button class="seg-btn" type="button" role="radio" data-dir="h" aria-checked="false">→ гориз.</button>
+        <button class="seg-btn" type="button" role="radio" data-dir="d" aria-checked="true">↘ диагональ</button>
+      </div>
+
+      <div class="colors-foot">
+        <p class="hint">Символы и фон настраиваются отдельно; градиент можно включить для каждого из них — от первого цвета ко второму.</p>
+        <button class="link-btn" type="button" id="btnResetColors">Сбросить цвета</button>
+      </div>
+    </section>
+
     <div class="actions">
       <button class="apply-btn" id="btnApply" type="button">
         <span class="apply-ico" aria-hidden="true">▶</span>

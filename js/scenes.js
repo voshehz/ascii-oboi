@@ -353,10 +353,11 @@
     var diag = Math.sqrt(halfW * halfW + halfH * halfH);
     var ux = halfW / diag, uy = halfH / diag;   // ось: из левого нижнего угла в правый верхний
     var vx = -uy, vy = ux;                        // перпендикуляр в плоскости экрана
-    var L = diag * 1.04;
+    // спираль длиннее диагонали кадра — «бесконечная» и всегда доходит до краёв
+    var L = diag * 1.22;
     var R = 0.60;
     var turns = 3.6;
-    var k = turns * TAU / (2 * L);
+    var k = turns * TAU / (2 * diag);
     var spin = st.angle * 1.65 + 0.9;
     var camDist = 5.2;
     var zoom = 0.94;

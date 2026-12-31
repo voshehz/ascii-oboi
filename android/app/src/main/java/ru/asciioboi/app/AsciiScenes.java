@@ -403,10 +403,10 @@ final class DnaScene implements Scene {
         float diag = (float) Math.sqrt(halfW * halfW + halfH * halfH);
         float ux = halfW / diag, uy = halfH / diag;
         float vx = -uy, vy = ux;
-        float L = diag * 1.04f;
+        float L = diag * 1.22f;
         float R = 0.60f;
         float turns = 3.6f;
-        float k = turns * AsciiScenes.TAU / (2f * L);
+        float k = turns * AsciiScenes.TAU / (2f * diag);
         float spin = st.angle * 1.65f + 0.9f;
         float camDist = 5.2f, zoom = 0.94f;
         float t = st.thickness;

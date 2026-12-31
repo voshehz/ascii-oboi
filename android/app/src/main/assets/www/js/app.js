@@ -5,11 +5,19 @@
   'use strict';
 
   var STORAGE_KEY = 'ascii-oboi:v1';
-  var DEFAULTS = { scene: 'dna', density: 96, speed: 9, fps: 120, thickness: 1.0 };
+  var DEFAULTS = {
+    scene: 'dna', density: 96, speed: 9, fps: 120, thickness: 1.0,
+    fgColor: '#f3f8ef', fgColor2: '#bdf29b', fgGradient: false,
+    bgColor: '#020403', bgColor2: '#0b2419', bgGradient: false, gradDir: 'd'
+  };
   var FPS_OPTIONS = [30, 45, 60, 90, 120];
   var sceneOrder = window.AsciiScenes.META.map(function (m) { return m.id; });
 
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  function isHexColor(v) {
+    return typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v);
+  }
 
   function sanitizeInto(target, o) {
     if (!o || typeof o !== 'object') return target;
@@ -18,6 +26,13 @@
     if (typeof o.speed === 'number' && isFinite(o.speed)) target.speed = Math.round(clamp(o.speed, 1, 40));
     if (FPS_OPTIONS.indexOf(o.fps) !== -1) target.fps = o.fps;
     if (typeof o.thickness === 'number' && isFinite(o.thickness)) target.thickness = Math.round(clamp(o.thickness, 0.5, 2) * 10) / 10;
+    if (isHexColor(o.fgColor)) target.fgColor = o.fgColor.toLowerCase();
+    if (isHexColor(o.fgColor2)) target.fgColor2 = o.fgColor2.toLowerCase();
+    if (isHexColor(o.bgColor)) target.bgColor = o.bgColor.toLowerCase();
+    if (isHexColor(o.bgColor2)) target.bgColor2 = o.bgColor2.toLowerCase();
+    if (typeof o.fgGradient === 'boolean') target.fgGradient = o.fgGradient;
+    if (typeof o.bgGradient === 'boolean') target.bgGradient = o.bgGradient;
+    if (o.gradDir === 'v' || o.gradDir === 'h' || o.gradDir === 'd') target.gradDir = o.gradDir;
     return target;
   }
 
@@ -68,6 +83,20 @@
   var fpsVal = document.getElementById('fpsVal');
   var fpsRow = document.getElementById('fpsRow');
   var exitHint = document.getElementById('exitHint');
+  var fg1 = document.getElementById('fg1');
+  var fg2 = document.getElementById('fg2');
+  var fgGradientInput = document.getElementById('fgGradient');
+  var bg1 = document.getElementById('bg1');
+  var bg2 = document.getElementById('bg2');
+  var bgGradientInput = document.getElementById('bgGradient');
+  var fg1Hex = document.getElementById('fg1Hex');
+  var fg2Hex = document.getElementById('fg2Hex');
+  var bg1Hex = document.getElementById('bg1Hex');
+  var bg2Hex = document.getElementById('bg2Hex');
+  var fg2Wrap = document.getElementById('fg2Wrap');
+  var bg2Wrap = document.getElementById('bg2Wrap');
+  var gradDirEl = document.getElementById('gradDir');
+  var btnResetColors = document.getElementById('btnResetColors');
   var root = document.documentElement;
 
   // ------------------------------------------------------------ scene rows
@@ -209,6 +238,96 @@
     saveSettings();
   });
 
+  // ------------------------------------------------------------ colors
+  function syncColorControls() {
+    fg1.value = settings.fgColor;
+    fg2.value = settings.fgColor2;
+    bg1.value = settings.bgColor;
+    bg2.value = settings.bgColor2;
+    fgGradientInput.checked = !!settings.fgGradient;
+    bgGradientInput.checked = !!settings.bgGradient;
+    fg1Hex.textContent = settings.fgColor.toUpperCase();
+    fg2Hex.textContent = settings.fgColor2.toUpperCase();
+    bg1Hex.textContent = settings.bgColor.toUpperCase();
+    bg2Hex.textContent = settings.bgColor2.toUpperCase();
+    fg2.disabled = !settings.fgGradient;
+    bg2.disabled = !settings.bgGradient;
+    fg2Wrap.classList.toggle('is-off', !settings.fgGradient);
+    bg2Wrap.classList.toggle('is-off', !settings.bgGradient);
+    var btns = gradDirEl.querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].dataset.dir === settings.gradDir;
+      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      btns[i].tabIndex = on ? 0 : -1;
+    }
+  }
+
+  function applyColors() {
+    grid.setStyle(settings);
+    syncColorControls();
+    needsFrame = true;
+    scheduleTick();
+    saveSettings();
+  }
+
+  function onColorInput(prop, input, hexEl) {
+    input.addEventListener('input', function () {
+      if (!isHexColor(input.value)) return;
+      settings[prop] = input.value.toLowerCase();
+      hexEl.textContent = settings[prop].toUpperCase();
+      grid.setStyle(settings);
+      needsFrame = true;
+      saveSettings();
+    });
+  }
+
+  onColorInput('fgColor', fg1, fg1Hex);
+  onColorInput('fgColor2', fg2, fg2Hex);
+  onColorInput('bgColor', bg1, bg1Hex);
+  onColorInput('bgColor2', bg2, bg2Hex);
+
+  fgGradientInput.addEventListener('change', function () {
+    settings.fgGradient = !!fgGradientInput.checked;
+    applyColors();
+  });
+  bgGradientInput.addEventListener('change', function () {
+    settings.bgGradient = !!bgGradientInput.checked;
+    applyColors();
+  });
+
+  gradDirEl.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.seg-btn') : null;
+    if (!btn) return;
+    settings.gradDir = btn.dataset.dir;
+    applyColors();
+  });
+  gradDirEl.addEventListener('keydown', function (e) {
+    var dirs = ['v', 'h', 'd'];
+    var idx = dirs.indexOf(settings.gradDir);
+    var next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % dirs.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + dirs.length) % dirs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = dirs.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    settings.gradDir = dirs[next];
+    applyColors();
+    var btns = gradDirEl.querySelectorAll('.seg-btn');
+    for (var i = 0; i < btns.length; i++) if (btns[i].dataset.dir === dirs[next]) btns[i].focus();
+  });
+
+  btnResetColors.addEventListener('click', function () {
+    settings.fgColor = DEFAULTS.fgColor;
+    settings.fgColor2 = DEFAULTS.fgColor2;
+    settings.fgGradient = DEFAULTS.fgGradient;
+    settings.bgColor = DEFAULTS.bgColor;
+    settings.bgColor2 = DEFAULTS.bgColor2;
+    settings.bgGradient = DEFAULTS.bgGradient;
+    settings.gradDir = DEFAULTS.gradDir;
+    applyColors();
+  });
+
   // ------------------------------------------------------------ sizing
   var lastW = 0, lastH = 0, lastDpr = 0, lastCols = 0;
 
@@ -220,6 +339,7 @@
     if (!force && grid.ready && w === lastW && h === lastH && dpr === lastDpr && settings.density === lastCols) return;
     lastW = w; lastH = h; lastDpr = dpr; lastCols = settings.density;
     grid.resize(w, h, dpr, settings.density);
+    grid.setStyle(settings);
     needsFrame = true;
     scheduleTick();
     updateLabels();
@@ -435,6 +555,7 @@
   paintRange(speedInput);
   paintRange(thickInput);
   updateFpsButtons();
+  syncColorControls();
   setScene(settings.scene);
   resizeGrid(true);
   if (androidSynced) {

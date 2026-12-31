@@ -21,8 +21,20 @@ final class WallpaperConfig {
     int fps = 120;
     double thickness = 1.0;
 
+    String fgColor = "#f3f8ef";
+    String fgColor2 = "#bdf29b";
+    boolean fgGradient = false;
+    String bgColor = "#020403";
+    String bgColor2 = "#0b2419";
+    boolean bgGradient = false;
+    String gradDir = "d";
+
     static WallpaperConfig defaults() {
         return new WallpaperConfig();
+    }
+
+    private static boolean isHex(String s) {
+        return s != null && s.matches("#[0-9a-fA-F]{6}");
     }
 
     static WallpaperConfig load(Context ctx) {
@@ -47,6 +59,20 @@ final class WallpaperConfig {
             if (fps == 30 || fps == 45 || fps == 60 || fps == 90 || fps == 120) c.fps = fps;
             double th = o.optDouble("thickness", c.thickness);
             if (!Double.isNaN(th)) c.thickness = Math.round(clamp(th, 0.5, 2.0) * 10.0) / 10.0;
+
+            String v;
+            v = o.optString("fgColor", c.fgColor);
+            if (isHex(v)) c.fgColor = v.toLowerCase();
+            v = o.optString("fgColor2", c.fgColor2);
+            if (isHex(v)) c.fgColor2 = v.toLowerCase();
+            v = o.optString("bgColor", c.bgColor);
+            if (isHex(v)) c.bgColor = v.toLowerCase();
+            v = o.optString("bgColor2", c.bgColor2);
+            if (isHex(v)) c.bgColor2 = v.toLowerCase();
+            c.fgGradient = o.optBoolean("fgGradient", c.fgGradient);
+            c.bgGradient = o.optBoolean("bgGradient", c.bgGradient);
+            String dir = o.optString("gradDir", c.gradDir);
+            if ("v".equals(dir) || "h".equals(dir) || "d".equals(dir)) c.gradDir = dir;
         } catch (Exception e) {
             // битый JSON — работаем на значениях по умолчанию
         }
