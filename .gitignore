@@ -1,0 +1,12 @@
+# Android build artifacts и локальный ключ подписи
+android/build/
+android/dist/
+android/keystore/
+*.idsig
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

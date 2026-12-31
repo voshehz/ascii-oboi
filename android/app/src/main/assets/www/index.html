@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050806">
+  <title>ASCII-обои</title>
+  <meta name="description" content="Пять 3D-сцен, нарисованных в символах: от макарон до горизонта событий. Живая графика в терминальном стиле.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app">
+
+    <header class="hero">
+      <div class="eyebrow"><span class="blip" aria-hidden="true"></span>ASCII // LIVE WALLPAPER</div>
+      <h1>ASCII-обои</h1>
+      <p class="lead">Пять 3D-сцен, нарисованных в символах: от макарон до горизонта событий. Живая графика в терминальном стиле.</p>
+    </header>
+
+    <section class="preview-block" aria-label="Предпросмотр">
+      <div class="preview-head">
+        <span class="preview-title">ПРЕДПРОСМОТР / В РЕАЛЬНОМ ВРЕМЕНИ</span>
+        <span class="preview-meta" id="meta">96 COLS · 120 FPS</span>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="scene" role="img" aria-label="Живая ASCII-анимация"></canvas>
+        <div class="live"><span class="live-dot" aria-hidden="true"></span>LIVE</div>
+        <div class="scene-code" id="sceneCode">DNA HELIX</div>
+        <button class="stage-btn" id="btnExpand" type="button" aria-label="Во весь экран" title="Во весь экран (обои)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3m13 5h3a2 2 0 0 0 2-2v-3"/>
+          </svg>
+        </button>
+        <div class="exit-hint" id="exitHint">ESC или клик — выйти из обоев</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-label">01 / ФОРМА</div>
+      <h2>Стиль фигур</h2>
+      <div class="scene-list" id="sceneList" role="radiogroup" aria-label="Стиль фигур"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-label">02 / РАЗРЕШЕНИЕ</div>
+      <div class="field-head">
+        <h2>Плотность символов</h2>
+        <span class="field-val" id="densityVal">96 символов по ширине</span>
+      </div>
+      <input class="range" id="density" type="range" min="40" max="200" step="1" value="96" aria-label="Плотность символов">
+      <div class="range-ends"><span>40</span><span>200</span></div>
+      <p class="hint">Больше символов — больше деталей и больше нагрузки на устройство.</p>
+    </section>
+
+    <section class="card">
+      <div class="sec-label">03 / ДВИЖЕНИЕ</div>
+      <div class="field-head">
+        <h2>Скорость вращения</h2>
+        <span class="field-val" id="speedVal">9°/с</span>
+      </div>
+      <input class="range" id="speed" type="range" min="1" max="40" step="1" value="9" aria-label="Скорость вращения, градусов в секунду">
+      <div class="range-ends"><span>медленно</span><span>быстрее</span></div>
+
+      <div class="field-head spaced">
+        <h2>Частота кадров</h2>
+        <span class="field-val" id="fpsVal">120 FPS</span>
+      </div>
+      <div class="fps-row" id="fpsRow" role="radiogroup" aria-label="Частота кадров">
+        <button class="fps-btn" type="button" role="radio" data-fps="30" aria-checked="false" aria-label="30 кадров в секунду">30</button>
+        <button class="fps-btn" type="button" role="radio" data-fps="45" aria-checked="false" aria-label="45 кадров в секунду">45</button>
+        <button class="fps-btn" type="button" role="radio" data-fps="60" aria-checked="false" aria-label="60 кадров в секунду">60</button>
+        <button class="fps-btn" type="button" role="radio" data-fps="90" aria-checked="false" aria-label="90 кадров в секунду">90</button>
+        <button class="fps-btn" type="button" role="radio" data-fps="120" aria-checked="true" aria-label="120 кадров в секунду">120</button>
+      </div>
+      <p class="hint">Ограничение плавности и расхода батареи. 60 FPS — универсальный баланс.</p>
+    </section>
+
+    <section class="card">
+      <div class="sec-label">04 / ЛИНИИ</div>
+      <div class="field-head">
+        <h2>Толщина линий</h2>
+        <span class="field-val" id="thickVal">1.0x</span>
+      </div>
+      <input class="range" id="thick" type="range" min="0.5" max="2" step="0.1" value="1" aria-label="Толщина линий">
+      <div class="range-ends"><span>тонко</span><span>толсто</span></div>
+      <p class="hint">Масштаб штрихов кубов, ДНК и чёрной дыры. Спиральные макароны не меняются.</p>
+    </section>
+
+    <div class="actions">
+      <button class="apply-btn" id="btnApply" type="button">
+        <span class="apply-ico" aria-hidden="true">▶</span>
+        <span>Применить как живые обои</span>
+        <span class="apply-key" aria-hidden="true">FULL</span>
+      </button>
+      <p class="actions-hint" id="actionsHint">Откроет сцену во весь экран — как обои на телефоне или мониторе. Выход — ESC или клик.</p>
+    </div>
+
+    <footer class="foot">ASCII // LIVE WALLPAPER · настройки сохраняются</footer>
+  </main>
+
+  <script src="js/grid.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
