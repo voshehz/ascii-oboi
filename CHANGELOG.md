@@ -27,4 +27,3 @@
 - Сборка Android без Gradle: `android/build.sh` (`aapt2 → javac → d8 → zipalign → apksigner`), адаптивные иконки, миниатюра для выбора обоев.
 
 [1.1.0]: https://github.com/voshehz/ascii-oboi/releases/tag/v1.1.0
-[1.0.0]: https://github.com/voshehz/ascii-oboi/releases/tag/v1.0.0

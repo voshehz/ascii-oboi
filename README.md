@@ -112,7 +112,14 @@ adb install -r ascii-oboi.apk
 
 ## Changelog и релизы
 
-История изменений — в [`CHANGELOG.md`](CHANGELOG.md). Каждая новая версия публикуется в [Releases](https://github.com/voshehz/ascii-oboi/releases) с приложенным APK; веб-версия обновляется из ветки `main` (GitHub Pages).
+История изменений — в [`CHANGELOG.md`](CHANGELOG.md). Каждая новая версия публикуется в [Releases](https://github.com/voshehz/ascii-oboi/releases) с приложенным APK; веб-версия обновляется из ветки `main` через GitHub Pages.
+
+Как выпускается следующая версия:
+
+1. Поднять `versionCode`/`versionName` в `android/app/src/main/AndroidManifest.xml` и `android/build.sh`, дописать раздел в `CHANGELOG.md`.
+2. Собрать APK: `cd android && ./build.sh` → `android/dist/ascii-oboi.apk`.
+3. Закоммитить и запушить в `main` — веб-версия обновится на GitHub Pages автоматически.
+4. Опубликовать релиз: `gh release create vX.Y.Z android/dist/ascii-oboi.apk --title "ASCII-обои vX.Y.Z" --notes-file …` (имя файла ассета остаётся `ascii-oboi.apk`, поэтому ссылка `/releases/latest/download/ascii-oboi.apk` всегда ведёт на последнюю версию).
 
 ## Лицензия
 
